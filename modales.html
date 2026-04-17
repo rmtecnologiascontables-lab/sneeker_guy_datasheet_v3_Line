@@ -1,0 +1,154 @@
+<!-- ==================== NEW ORDER MODAL ==================== -->
+<div class="modal-overlay" id="modalNuevo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">➕ Nuevo pedido</div>
+      <div class="modal-close" id="btnCloseModal">✕</div>
+    </div>
+    <form id="formNuevo" autocomplete="off">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Boutique / Tienda *</label>
+          <input type="text" id="f_boutique" required placeholder="Ej: Zappos, StockX…">
+        </div>
+        <div class="form-group">
+          <label>Destino *</label>
+          <select id="f_destino" required>
+            <option value="EL PASO">El Paso, TX (Zafi)</option>
+            <option value="DALLAS">Dallas, TX</option>
+            <option value="DIRECTO A MEXICO">Directo a México</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Artículo / Descripción *</label>
+        <input type="text" id="f_desc" required placeholder="Ej: On Cloudswift 4 Wolf/Black Talla 9US">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Marca</label><input type="text" id="f_marca" placeholder="Ej: Nike, Adidas, On"></div>
+        <div class="form-group"><label>Talla</label><input type="text" id="f_talla" placeholder="Ej: 9 US / 27 MX"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Costo USD</label><input type="number" id="f_usd" step="0.01" min="0" placeholder="0.00"></div>
+        <div class="form-group"><label>Precio Venta MXN</label><input type="number" id="f_pventa" step="0.01" min="0" placeholder="0.00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Costo MXN</label><input type="number" id="f_mxn" step="0.01" min="0" placeholder="0.00"></div>
+        <div class="form-group"><label>Tarjeta</label><select id="f_tarjeta"><option value="">—</option><option>AMEX</option><option>VISA</option><option>MASTERCARD</option><option>DÉBITO</option><option>EFECTIVO</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Cliente (nombre / IG)</label><input type="text" id="f_cliente" placeholder="Ej: Juan Pablo IG"></div>
+        <div class="form-group"><label>Email del cliente</label><input type="email" id="f_email" placeholder="cliente@mail.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Imagen del artículo</label>
+        <div class="upload-zone" id="uploadZone">
+          <div class="uz-icon">📸</div>
+          <div class="uz-text">Toca para elegir imagen o arrastra aquí</div>
+          <input type="file" id="f_imagen" accept="image/*" style="display:none">
+        </div>
+        <img id="imgPreview" class="img-preview" alt="preview" />
+      </div>
+      <div class="form-group"><label>Notas</label><textarea id="f_notas" placeholder="Taxes, envío, instrucciones especiales…"></textarea></div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-ghost" id="btnCancelModal" style="flex:1">Cancelar</button>
+        <button type="submit" class="btn btn-primary" style="flex:2">💾 Guardar pedido</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== STATUS PANEL ==================== -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-panel">
+    <div class="modal-header">
+      <div class="modal-title" id="detailTitle">Actualizar status</div>
+      <div class="modal-close" id="btnCloseDetail">✕</div>
+    </div>
+    <div id="detailBody"></div>
+    <div class="form-group" style="margin-top:16px;">
+      <label>Nuevo status</label>
+      <select id="detailStatus" class="status-select" style="background:var(--card2)">
+        <option value="">— Selecciona —</option>
+        <option value="COMPRADO">📦 Comprado en USA</option>
+        <option value="EN_RUTA_ZAFI">✈️ En ruta a Zafi</option>
+        <option value="EN_ZAFI">📍 Recibido en Zafi (El Paso)</option>
+        <option value="ENVIADO_MX">🚚 Enviado a México (SLP)</option>
+        <option value="ENTREGADO">✅ Entregado al cliente</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Notas adicionales</label>
+      <textarea id="detailNotas" rows="2" placeholder="Notas sobre este cambio…" style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:inherit;font-size:14px;padding:10px 12px;width:100%;outline:none;resize:vertical;"></textarea>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" id="btnCancelDetail" style="flex:1">Cancelar</button>
+      <button class="btn btn-primary" id="btnSaveDetail" style="flex:2">✔ Actualizar & notificar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONVERT TABLE MODAL ==================== -->
+<div class="modal-overlay" id="modalConvert">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <div class="modal-title">📋 Convertir a tabla</div>
+      <div class="modal-close" id="btnCloseConvert">✕</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fuente de datos</label>
+        <select id="cvSource">
+          <option value="todos">📦 Todos los pedidos</option>
+          <option value="pendientes">⏳ Pendientes</option>
+          <option value="stock">🗄️ Stock</option>
+          <option value="zafi">🏢 Pedidos en Zafi</option>
+          <option value="entregados">✅ Entregados</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Columnas a mostrar</label>
+        <select id="cvCols">
+          <option value="resumen">Resumen (7 cols)</option>
+          <option value="completo">Completo (todas las cols)</option>
+          <option value="ventas">Vista Ventas TSG</option>
+          <option value="pedidos">Vista Pedidos TSG</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button class="btn btn-ghost btn-sm" id="btnCvPreview">👁 Vista previa</button>
+      <button class="xbtn excel" id="btnCvCSV">📎 Exportar CSV (abre en Excel)</button>
+      <button class="xbtn" id="btnCvClipboard">📋 Copiar al portapapeles</button>
+    </div>
+    <div id="cvPreviewArea"></div>
+  </div>
+</div>
+
+<!-- ==================== IMAGE EDITOR MODAL ==================== -->
+<div class="img-editor-overlay" id="imgEditorOverlay">
+  <div class="img-editor-box">
+    <div class="img-editor-head">
+      <div>
+        <div class="img-editor-title" id="imgEditorTitle">📸 Editor de imagen</div>
+        <div class="img-editor-desc" id="imgEditorDesc"></div>
+      </div>
+      <div class="modal-close" id="btnCloseImgEditor">✕</div>
+    </div>
+    <div class="img-editor-body" id="imgEditorBody">
+      <!-- Filled dynamically -->
+    </div>
+    <div class="img-editor-foot">
+      <button class="btn btn-ghost" id="ieAspect11" onclick="setAspect(1)" style="font-size:12px;">1:1</button>
+      <button class="btn btn-ghost" id="ieAspect43" onclick="setAspect(4/3)" style="font-size:12px;">4:3</button>
+      <button class="btn btn-ghost" id="ieAspectFree" onclick="setAspect(NaN)" style="font-size:12px;">Libre</button>
+      <button class="btn btn-ghost" id="ieBtnRotate" onclick="rotateImg()" style="font-size:12px;">↩ Rotar</button>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <button class="btn btn-ghost" id="btnCancelImgEditor">Cancelar</button>
+        <button class="btn" id="ieBtnRemove" style="background:rgba(248,113,113,0.12);color:var(--red);display:none;" onclick="removeCurrentImage()">🗑 Quitar</button>
+        <button class="btn btn-primary" id="ieBtnCrop" style="display:none;" onclick="applyCropAndSave()">✂ Recortar y guardar</button>
+        <button class="btn btn-primary" id="ieBtnSave" onclick="saveImageDirectly()">💾 Guardar imagen</button>
+      </div>
+    </div>
+  </div>
+</div>

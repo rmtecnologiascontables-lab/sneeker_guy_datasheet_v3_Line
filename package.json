@@ -1,0 +1,11 @@
+{
+  "name": "sneekerguy-v3-local",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.0.8"
+  }
+}
