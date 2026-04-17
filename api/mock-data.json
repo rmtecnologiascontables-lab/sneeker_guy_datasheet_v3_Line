@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "TSG26-00001",
+      "desc": "Nike Air Jordan 1 Retro High OG",
+      "marca": "NIKE",
+      "boutique": "SNKRS",
+      "mxn": 3500,
+      "usd": 190,
+      "pventa": 6500,
+      "status": "PENDIENTE",
+      "cliente": "Juan Pérez",
+      "email": "juan@email.com"
+    },
+    {
+      "id": "TSG26-00002",
+      "desc": "Adidas Yeezy Boost 350",
+      "marca": "ADIDAS",
+      "boutique": "Confirmed",
+      "mxn": 2800,
+      "usd": 150,
+      "pventa": 5500,
+      "status": "ENTREGADO",
+      "cliente": "María García",
+      "email": "maria@email.com"
+    },
+    {
+      "id": "TSG26-00003",
+      "desc": "New Balance 550",
+      "marca": "NB",
+      "boutique": "END",
+      "mxn": 2200,
+      "usd": 120,
+      "pventa": 4500,
+      "status": "ENVIADO",
+      "cliente": "Carlos López",
+      "email": "carlos@email.com"
+    }
+  ]
+}
